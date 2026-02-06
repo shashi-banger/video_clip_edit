@@ -1,0 +1,12 @@
+{
+  "name": "hls-pts-test",
+  "version": "1.0.0",
+  "description": "Test script to extract PTS offset from HLS stream",
+  "main": "test-pts.js",
+  "scripts": {
+    "test-pts": "node test-pts.js"
+  },
+  "dependencies": {
+    "puppeteer": "^21.0.0"
+  }
+}

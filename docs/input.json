@@ -1,0 +1,24 @@
+
+{
+    "input_url": "https://recorder-cf.dev.eka.amagi.tv/amg76989/recordings/2c79e9f1-fe51-4cb8-bc11-9934d5badd95/playlists/med-audio.m3u8",
+    "clip_timestamps": [
+        {
+            "clip_heading": "Clip 1 heading",
+            "start_pts_timestamp": 55.2,
+            "end_pts_timestamp": 80,
+            "selectedForComposition": true
+        },
+        {
+            "clip_heading": "Clip 2 heading",
+            "start_pts_timestamp": 88.5,
+            "end_pts_timestamp": 120.8,
+            "selectedForComposition": false
+        },
+        {
+            "clip_heading": "Clip 3 heading",
+            "start_pts_timestamp": 180.8,
+            "end_pts_timestamp": 230.2,
+            "selectedForComposition": true
+        }
+    ]
+}
