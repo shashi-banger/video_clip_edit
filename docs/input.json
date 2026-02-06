@@ -1,6 +1,6 @@
 
 {
-    "input_url": "https://recorder-cf.dev.eka.amagi.tv/amg76989/recordings/2c79e9f1-fe51-4cb8-bc11-9934d5badd95/playlists/med-audio.m3u8",
+    "input_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
     "clip_timestamps": [
         {
             "clip_heading": "Clip 1 heading",

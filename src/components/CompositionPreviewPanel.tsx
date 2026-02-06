@@ -95,33 +95,37 @@ const CompositionPreviewPanel: React.FC<CompositionPreviewPanelProps> = ({
     setIsHlsReady(false);
 
     // Initialize Web Audio API for volume control
-    try {
-      const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
-      audioCtxRef.current = audioCtx;
+    // Guard: createMediaElementSource can only be called once per element,
+    // so skip if already initialized (important for React StrictMode double-invoke)
+    if (!audioCtxRef.current) {
+      try {
+        const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+        audioCtxRef.current = audioCtx;
 
-      // Create audio sources and gain nodes
-      const source1 = audioCtx.createMediaElementSource(video1);
-      const source2 = audioCtx.createMediaElementSource(video2);
-      const gainNode1 = audioCtx.createGain();
-      const gainNode2 = audioCtx.createGain();
+        // Create audio sources and gain nodes
+        const source1 = audioCtx.createMediaElementSource(video1);
+        const source2 = audioCtx.createMediaElementSource(video2);
+        const gainNode1 = audioCtx.createGain();
+        const gainNode2 = audioCtx.createGain();
 
-      // Connect: source -> gain -> destination
-      source1.connect(gainNode1);
-      gainNode1.connect(audioCtx.destination);
-      source2.connect(gainNode2);
-      gainNode2.connect(audioCtx.destination);
+        // Connect: source -> gain -> destination
+        source1.connect(gainNode1);
+        gainNode1.connect(audioCtx.destination);
+        source2.connect(gainNode2);
+        gainNode2.connect(audioCtx.destination);
 
-      // Store references
-      source1Ref.current = source1;
-      source2Ref.current = source2;
-      gainNode1Ref.current = gainNode1;
-      gainNode2Ref.current = gainNode2;
+        // Store references
+        source1Ref.current = source1;
+        source2Ref.current = source2;
+        gainNode1Ref.current = gainNode1;
+        gainNode2Ref.current = gainNode2;
 
-      // Set initial gain values
-      gainNode1.gain.value = 1.0;
-      gainNode2.gain.value = 1.0;
-    } catch (error) {
-      console.error('Web Audio API initialization failed:', error);
+        // Set initial gain values
+        gainNode1.gain.value = 1.0;
+        gainNode2.gain.value = 1.0;
+      } catch (error) {
+        console.error('Web Audio API initialization failed:', error);
+      }
     }
 
     let readyCount = 0;

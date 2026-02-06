@@ -1,6 +1,6 @@
 import puppeteer from 'puppeteer';
 
-const M3U8_URL = 'https://recorder-cf.dev.eka.amagi.tv/amg76989/recordings/61262803-a0dd-420d-ab82-d0c11d92e841/playlists/main.m3u8';
+const M3U8_URL = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
 
 (async () => {
   console.log('Starting PTS detection test...');
